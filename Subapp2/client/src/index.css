@@ -27,6 +27,11 @@ body.home-page {
     padding: 0.7rem 1rem;
 }
 
+.btn.home-action-button:hover {
+    background-color: #90ff86;
+    box-shadow: 4px 4px 0 #696969;
+}
+
 /* Page */
 main {
     color: #000;
@@ -35,7 +40,7 @@ main {
 }
 
 body.home-page main {
-    padding-top: 2rem;
+    padding-top: 12rem;
 }
 
 /* Heading and "Add question" button on one line, wrapping on small screens */
@@ -103,8 +108,7 @@ body.home-page h1 {
     box-shadow: none;
 }
 
-/* Keyboard focus - Some users cannot use a mouse, 
-for example due to motor impairments or because they use a screen reader.*/
+/* Keyboard focus */
 .btn:focus-visible {
     color: #000;
     background-color: #fff;
@@ -306,13 +310,12 @@ a.navbar-brand {
 }
 
 .navbar {
-  background-color: lavender;
+  background-color: #230e4b;
 }
 
 a {
   color: #0077cc;
 }
-
 
 /* Turns off the button movement for users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
