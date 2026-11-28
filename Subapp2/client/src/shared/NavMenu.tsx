@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Alert, Button, Nav, Navbar } from 'react-bootstrap';
-import { Link, useNavigate } from 'react-router-dom';
+import { Alert, Button, Container, Nav, Navbar } from 'react-bootstrap';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
 export default function NavMenu() {
@@ -32,45 +32,48 @@ export default function NavMenu() {
 
   return (
     <>
-      <Navbar expand="lg">
-        <Navbar.Brand as={Link} to="/">Monster Munch</Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+      <Navbar expand="sm" className="navbar-light border-bottom box-shadow mb-3">
+        <Container fluid>
+          <Navbar.Brand as={Link} to="/">MONSTER MUNCH</Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
-            <Nav.Link as={Link} to="/">Home</Nav.Link>
-            <Nav.Link as={Link} to="/play">Play</Nav.Link>
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="me-auto">
+              <Nav.Link as={NavLink} to="/">Home</Nav.Link>
+              <Nav.Link as={NavLink} to="/play">Play</Nav.Link>
 
-            {/* API authorization still enforces access independently of this link. */}
-            {isAdmin && (
-              <Nav.Link as={Link} to="/admin">Admin Dashboard</Nav.Link>
-            )}
-          </Nav>
+              {/* API authorization still enforces access independently of this link. */}
+              {isAdmin && (
+                <Nav.Link as={NavLink} to="/admin">Admin Dashboard</Nav.Link>
+              )}
+            </Nav>
 
-          <Nav className="align-items-lg-center gap-2">
-            {isLoading && <Navbar.Text>Checking account...</Navbar.Text>}
+            <Nav className="align-items-lg-center gap-2">
+              {isLoading && <Navbar.Text>Checking account...</Navbar.Text>}
 
-            {!isLoading && !accountError && !user && (
-              <>
-                <Nav.Link as={Link} to="/login">Log in</Nav.Link>
-                <Nav.Link as={Link} to="/register">Create account</Nav.Link>
-              </>
-            )}
+              {!isLoading && !accountError && !user && (
+                <>
+                  <Nav.Link as={NavLink} to="/login" className="text-dark">Log in</Nav.Link>
+                  <Nav.Link as={NavLink} to="/register" className="text-dark">Create account</Nav.Link>
+                </>
+              )}
 
-            {!isLoading && user && (
-              <>
-                <Navbar.Text>Hello {user.nickname}!</Navbar.Text>
-                <Button
-                  variant="outline-secondary"
-                  onClick={handleLogout}
-                  disabled={isLoggingOut}
-                >
-                  {isLoggingOut ? 'Logging out...' : 'Log out'}
-                </Button>
-              </>
-            )}
-          </Nav>
-        </Navbar.Collapse>
+              {!isLoading && user && (
+                <>
+                  <Navbar.Text className="text-dark">Hello {user.nickname}!</Navbar.Text>
+                  <Button
+                    variant="link"
+                    className="nav-link text-dark border-0"
+                    onClick={handleLogout}
+                    disabled={isLoggingOut}
+                  >
+                    {isLoggingOut ? 'Logging out...' : 'Log out'}
+                  </Button>
+                </>
+              )}
+            </Nav>
+          </Navbar.Collapse>
+        </Container>
       </Navbar>
 
       {accountError && (
