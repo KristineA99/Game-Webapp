@@ -4,6 +4,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { register } from './AuthService';
 
+
 export default function RegisterPage() {
     const { user, isLoading } = useAuth();
 

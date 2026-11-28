@@ -6,7 +6,6 @@ import QuestionListPage from './questions/QuestionListPage';
 import QuestionCreatePage from './questions/QuestionCreatePage';
 import QuestionUpdatePage from './questions/QuestionUpdatePage';
 import NavMenu from './shared/NavMenu';
-import './App.css';
 import AuthProvider from './auth/AuthProvider';
 import LoginPage from './auth/LoginPage';
 import AdminRoute from './auth/AdminRoute';

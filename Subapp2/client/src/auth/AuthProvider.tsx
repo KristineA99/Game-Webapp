@@ -4,6 +4,7 @@ import { AuthContext } from './AuthContext';
 import * as AuthService from './AuthService';
 import type { AuthUser, LoginRequest } from '../types/auth';
 
+
 const userQueryKey = ['auth', 'user'] as const;
 
 export default function AuthProvider({ children }: { children: ReactNode }) {

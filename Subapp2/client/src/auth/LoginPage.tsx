@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 
+
 export default function LoginPage() {
     const { user, isLoading, login } = useAuth();
     const navigate = useNavigate();
