@@ -10,9 +10,6 @@ public interface IQuestionRepository
     // READ - get one specific question by its id.
     Task<Question?> GetByIdAsync(int id);
 
-    // READ - get a random question for the game
-    Task<Question?> GetRandomAsync(List<int> excludeIds);
-
     // READ - get a random question from one quiz, excluding previously completed questions.
     Task<Question?> GetRandomAsync(List<int> excludeIds, int quizId);
 
