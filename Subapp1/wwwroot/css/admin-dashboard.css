@@ -29,8 +29,9 @@
     gap: 0.75rem;
     padding: 0.75rem 1rem;
     background-color: #fff;
-    border: 1px solid #ccc;
-    border-left: 5px solid;
+    color: #000;
+    border: 3px solid #000;
+    padding-left: 1.5rem;
     font-size: 0.9rem;
 }
 
@@ -42,10 +43,21 @@
 
 /* Playable quizzes */
 .dashboard-status-playable {
-    border-left-color: #198754;
+    box-shadow: inset 8px 0 0 #4a9e44;
 }
 
 /* Quizzes needing more questions */
 .dashboard-status-unplayable {
-    border-left-color: #d6a000;
+    box-shadow: inset 8px 0 0 #ff2626;
+}
+
+/* Cards get the same pixel style as the rest of the game */
+.card {
+    border: 0px;
+    border-radius: 0;
+}
+
+/* Subtitle sits close to the title */
+main h1.page-title {
+    margin-bottom: 0.5rem;
 }

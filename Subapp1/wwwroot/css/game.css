@@ -76,8 +76,8 @@
 
     padding: 0.9rem 1.2rem;
 
-    box-shadow: 4px 4px 0 black;
     cursor: pointer;
+    transition: transform 0.05s, box-shadow 0.05s;
 }
 
 /* Answer options use a readable font instead of the pixel font */
@@ -86,19 +86,20 @@
     font-size: 1rem;
 }
 
-/* Pixel-button movement when hovering */
+/* Hover: lifted slightly with a grey shadow, same as .btn in site.css */
 .answer-options button:hover,
-.attack-form button:hover,
-.question form button:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 black;
+.attack-button:hover,
+.continue-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #696969;
 }
 
-/* Button looks pressed when clicked */
+/* Pressed: moves into its shadow and turns darker*/
 .answer-options button:active,
-.attack-form button:active,
-.question form button:active {
-    transform: translate(4px, 4px);
+.attack-button:active,
+.continue-button:active {
+    background-color: #c8c8c8;
+    transform: translate(3px, 3px);
     box-shadow: none;
 }
 
@@ -304,5 +305,15 @@
 
     .monster-image {
         max-width: 200px;
+    }
+}
+
+/* Turns off button movement for users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .answer-options button,
+    .attack-button,
+    .continue-button {
+        transition: none;
+        transform: none !important;
     }
 }
