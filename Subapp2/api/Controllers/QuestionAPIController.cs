@@ -78,7 +78,7 @@ public class QuestionAPIController : ControllerBase
         }
         if (question == null)
         {
-            _logger.LogError("[QuestionAPIController] Question not found for the QuestionId {QuestionId:0000}", id);
+            _logger.LogWarning("[QuestionAPIController] Question not found for the QuestionId {QuestionId}", id);
             return NotFound("Question not found for the QuestionId");
         }
 
