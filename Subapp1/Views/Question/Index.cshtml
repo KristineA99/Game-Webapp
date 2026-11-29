@@ -10,11 +10,6 @@
     ViewData["Title"] = "Manage questions";
 }
 
-@* Styles *@
-@section Styles {
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-}
-
 @* Page header with the title on the left and the "Add question" button on the right*@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1>Manage questions
@@ -60,9 +55,6 @@ else
                 {
                     <tr>
                         <td>@question.Text</td>
-                        @*
-                            Buttons for this question.
-                        *@
                         <td class="text-end text-nowrap">
                             <a asp-action="Update" asp-route-id="@question.QuestionId"
                                class="btn btn-sm btn-outline-primary">Edit</a>

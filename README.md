@@ -1,124 +1,156 @@
-# Game-Webapp
+# Monster Munch
 
-## How to start and run the applications
+Monster Munch is an educational quiz application implemented as two independently runnable sub-applications:
 
-### Prerequisites
+- **Subapp1:** ASP.NET Core MVC with server-rendered Razor views.
+- **Subapp2:** ASP.NET Core Web API with a React and TypeScript frontend.
 
-Before running the applications, make sure the following are installed:
+Each application has its own database, configuration and authentication.
 
-- .NET SDK 10.0
-- Node.js 24.19.0
-
-### Subapp 1 - ASP.NET Core MVC
-1. Extract the submitted ZIP file.
-2. Open a terminal and navigate to the `Subapp1` folder.
-3. Restore the required .NET packages:
-    dotnet restore
-4. Start the application:
-    dotnet run
-5. Open the URL displayed in the terminal in a web browser.
-
-
-
-## Local database setup
-The project uses SQLite with Entity Framework Core migrations.
-The local `game.db` file is not tracked by Git. When the application is started,
-the database is created automatically if necessary, pending migrations are applied, 
-and initial question data is added if the question database is empty.
-
-No manual database setup is required to run the application.
-
-
-## Logging and error handling
-The application uses Serilog for server-side logging. Log messages are written to the `Logs/` directory.
-
-Database operations in the repository use error handling and structured logging:
-- Information is logged for successful create, update, and delete operations.
-- Warnings are logged when requested data cannot be found.
-- Errors and exceptions are logged when database operations fail.
-
-Generated log files are not tracked by Git.
-
-### Subapp 2 — ASP.NET Core API and React SPA
-
-#### Frameworks and dependencies
-
-Subapp2 consists of two separate parts:
-
-- **Backend:** ASP.NET Core Web API targeting .NET 10, with Entity Framework Core, SQLite, ASP.NET Core Identity and Serilog.
-- **Frontend:** React 19 with TypeScript, built and served during development using Vite 8.
-- **Client libraries:** React Router for navigation, TanStack Query for API data and caching, and Bootstrap/React Bootstrap for styling.
-
-### prerequisites:
+## Prerequisites
 
 - .NET 10 SDK
-- Node.js 24 LTS, including npm
+- Node.js 24 LTS, including npm (npm is needed for Subapp2)
 
-The project's NuGet and npm dependencies are declared in `Subapp2/api/api.csproj` and `Subapp2/client/package.json`. They are restored by the commands below; individual packages do not need to be installed manually.
+Extract the submitted ZIP file or clone the repository before following the instructions below.
 
-#### Startup instructions
+NuGet and npm dependencies are declared in the project files and `package.json`. The startup commands restore these dependencies; individual packages do not need to be installed manually.
 
-1. Extract the submitted ZIP file, or clone the repository.
+## Subapp1 — ASP.NET Core MVC
 
-2. Open a terminal in the project root and navigate to the frontend folder:
+### Framework and dependencies
+
+Subapp1 uses ASP.NET Core MVC, Razor views, Entity Framework Core, SQLite, ASP.NET Core Identity, Serilog and Bootstrap.
+
+### Startup instructions
+
+1. Open a terminal in the repository root and navigate to Subapp1:
+
+   ```powershell
+   cd Subapp1
+   ```
+
+2. Restore the dependencies:
+
+   ```powershell
+   dotnet restore
+   ```
+
+3. Start the application:
+
+   ```powershell
+   dotnet run
+   ```
+
+4. Open the application URL displayed in the terminal.
+
+Keep the terminal running while using the application. Press `Ctrl+C` to stop it.
+
+### Gameplay and access
+
+Select **Game**, choose a quiz and answer its questions. Each answer displays feedback and updates the score before the player continues.
+
+Quizzes must contain at least five questions to be playable.
+
+Guests can play without registering. Logged-in players also have their completed results saved and can access **My Progress**, including quiz and date filters and sorting.
+
+Administrators can manage categories, questions and quizzes through the **Admin Dashboard**.
+
+### Configuration
+
+- Application settings and demo administrator credentials: `Subapp1/appsettings.json`
+- Development listening addresses: `Subapp1/Properties/launchSettings.json`
+
+### Build and unit tests
+
+From the `Subapp1` folder, build the application:
+
+```powershell
+dotnet build
+```
+
+Run the unit tests:
+
+```powershell
+dotnet test ../Subapp1.Tests/Subapp1.Tests.csproj
+```
+
+### Logging and error handling
+
+Subapp1 uses Serilog to write server logs to `Subapp1/Logs/`.
+
+Database changes, missing records and database failures are logged at appropriate levels. Server-side validation redisplays invalid forms with error messages.
+
+Unexpected request exceptions are handled centrally. Development mode provides diagnostic details; outside development, the application displays an error page.
+
+## Subapp2 — ASP.NET Core API and React SPA
+
+### Frameworks and dependencies
+
+- **Backend:** ASP.NET Core Web API targeting .NET 10, with Entity Framework Core, SQLite, ASP.NET Core Identity and Serilog.
+- **Frontend:** React 19 with TypeScript, using Vite 8.
+- **Client libraries:** React Router, TanStack Query and Bootstrap/React Bootstrap.
+
+### Startup instructions
+
+1. Open a terminal in the repository root and navigate to the frontend folder:
 
    ```powershell
    cd Subapp2/client
    ```
 
-3. Install the frontend dependencies using the committed lockfile:
+2. Install frontend dependencies using the committed lockfile:
 
    ```powershell
    npm ci
    ```
 
-4. Restore the backend dependencies:
+3. Restore backend dependencies:
 
    ```powershell
    dotnet restore ../api/api.csproj
    ```
 
-5. Start Subapp2:
+4. Start Subapp2:
 
    ```powershell
    npm run dev
    ```
 
-   This command starts both:
-   - The ASP.NET Core API at `http://localhost:5169`.
-   - The Vite frontend at `http://localhost:5173`.
+This command starts both:
 
-   A browser window should open automatically. If it does not, open:
+- The API at `http://localhost:5169`
+- The frontend at `http://localhost:5173`
 
-   ```text
-   http://localhost:5173
-   ```
+A browser window should open automatically. Otherwise, open `http://localhost:5173`.
 
-6. Keep the terminal running while using the application. Press `Ctrl+C` to stop both servers.
+Keep the terminal running while using the application. Press `Ctrl+C` to stop both servers.
 
-Do not start a second API instance while `npm run dev` is running. If a port is already occupied, stop the existing process and try again. If Vite reports a different frontend port, use the address printed in the terminal.
+Do not start a separate API instance while `npm run dev` is running. If a required port is occupied, stop the existing process before restarting.
 
-#### Database and accounts
+### Gameplay and access
 
-Subapp2 uses its own SQLite database. At API startup, the application automatically applies migrations and seeds initial categories, questions and quizzes when required. No separate database server or manual migration command is needed.
+Select **Play**, choose a quiz and answer each question. Submit the completed quiz to receive the server-calculated score.
 
-The application also creates the Admin role and a demo administrator using the `AdminUser` settings in `Subapp2/api/appsettings.json`. Use the email and password specified there to log in as Admin.
+The API validates question membership, duplicate answers, completeness and valid answer options before calculating the score. Gameplay question responses do not include correct answers.
 
-Existing accounts are preserved across restarts; changing the configured demo password does not reset an existing account's password.
+Guests, registered players and administrators can play. Results are not saved, and leaving or refreshing the gameplay page discards the current attempt. If questions are added or removed during play, submission may be rejected with instructions to restart.
 
-Guests can play quizzes without registering. Registration creates an ordinary player account. Only administrators can access Category, Question and Quiz management through the Admin Dashboard.
+Only administrators can access category, question and quiz management through the **Admin Dashboard**.
 
-#### Configuration
+### Configuration
 
-- Backend settings and the SQLite connection string are in `Subapp2/api/appsettings.json`.
-- The development API address is configured through `VITE_API_URL` in `Subapp2/client/.env.development`.
-- The API's development listening address is configured in `Subapp2/api/Properties/launchSettings.json`.
+- Backend settings and demo administrator credentials: `Subapp2/api/appsettings.json`
+- Frontend API address: `VITE_API_URL` in `Subapp2/client/.env.development`
+- API development listening address: `Subapp2/api/Properties/launchSettings.json`
 
-The supplied development configuration uses the local addresses listed above.
+The supplied configuration uses the local addresses listed above.
 
-#### Build and lint checks
+### Build and lint checks
 
-From `Subapp2/client`, build the frontend:
+Run these commands from `Subapp2/client`.
+
+Build the frontend:
 
 ```powershell
 npm run build
@@ -136,26 +168,29 @@ Build the backend:
 dotnet build ../api/api.csproj
 ```
 
-`npm run build` creates the frontend production files in `Subapp2/client/dist`. For the local demonstration, use `npm run dev` to start both the API and frontend.
+The frontend build creates production files in `Subapp2/client/dist`. For the local demonstration, use `npm run dev` to start both servers.
 
-### Gameplay
+### Logging and error handling
 
-Select **Play**, choose a quiz, answer each question and submit the completed quiz. The API validates question membership, duplicate answers, completeness and valid answer options before calculating the score.
-
-Results are not saved. Refreshing or leaving the gameplay page discards the current attempt. If questions are added or removed during play, submission may be rejected with instructions to restart.
-
-#### Logging and error handling
-
-The backend uses Serilog to write API logs to `Subapp2/api/Logs/`.
+Subapp2 uses Serilog to write server logs to `Subapp2/api/Logs/`.
 
 - Successful database changes and quiz scoring are logged as information.
 - Rejected operations and invalid gameplay submissions are logged as warnings.
 - Database exceptions are logged as errors, including exception details.
 
-API responses distinguish invalid input (`400`), unauthenticated access (`401`), insufficient permissions (`403`), missing records (`404`) and server failures (`500`). Searches with no matches return an empty list rather than an error.
+API responses distinguish invalid input (`400`), unauthenticated access (`401`), insufficient permissions (`403`), missing records (`404`) and server failures (`500`). Searches with no matches return an empty list.
 
-The frontend displays validation and request errors, together with loading and empty states. Unexpected database exception details remain in server logs rather than being included in API error messages.
+The frontend displays validation and request errors, loading indicators and empty states. Unexpected request exceptions are handled centrally and return a generic `500` ProblemDetails response without exposing exception details.
 
-Generated log files are not tracked by Git 
+## Database setup and administrator accounts
 
+Both applications use their own SQLite database with Entity Framework Core migrations.
+
+At startup, each application creates its database if necessary, applies pending migrations and seeds initial data when required. No separate database server or manual migration command is needed.
+
+Each application creates the Admin role and seeds a demo administrator using the `AdminUser` configuration in its own `appsettings.json`. Use the email and password specified there to log in.
+
+Existing accounts are preserved across restarts. Changing the configured seed password does not reset an existing account's password.
+
+Generated database and log files are not tracked by Git.
 

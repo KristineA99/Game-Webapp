@@ -14,15 +14,12 @@ public interface IQuestionRepository
 {
     // READ: get all questions for the Admin page
     Task<IEnumerable<Question>?> GetAllAsync();
-     
-       // READ: get questions that match a search text and/or a category (both optional)
+
+    // READ: get questions that match a search text and/or a category (both optional)
     Task<IEnumerable<Question>?> GetFilteredAsync(string? searchText, int? categoryId);
 
     // READ: get one specific question by its id.
     Task<Question?> GetByIdAsync(int id);
-
-    // READ: get a random question for the game
-    Task<Question?> GetRandomAsync(List<int> excludeIds);
 
     // CREATE: add a new question.
     Task<bool> AddAsync(Question question);

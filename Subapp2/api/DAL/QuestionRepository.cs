@@ -77,8 +77,7 @@ public class QuestionRepository : IQuestionRepository
         }
     }
 
-    // READ: get one question by its id.
-    // Used by the Details, Update and Delete pages.
+    // READ: Retrieve a question by its ID.
     public async Task<Question?> GetByIdAsync(int id)
     {
         try
@@ -97,28 +96,6 @@ public class QuestionRepository : IQuestionRepository
         }
     }
 
-    // READ: get random question for the game
-    // The result is a random question each time.
-    public async Task<Question?> GetRandomAsync(List<int> excludeIds)
-    {
-        try
-        {
-            return await _context.Questions
-                .Where(q => !excludeIds.Contains(q.QuestionId))
-                // EF.Functions.Random() gives every row a random number, the questions are
-                // sorted by that number, and FirstOrDefaultAsync picks the first one
-                .OrderBy(q => EF.Functions.Random())
-                .FirstOrDefaultAsync();
-        }
-        // Returns null if the table is empty or the database call fails.
-        catch (Exception e)
-        {
-            _logger.LogError(
-                e,
-                "[QuestionRepository] GetRandomAsync() failed,");
-            return null;
-        }
-    }
 
     // CREATE: add a new question to the database.
     public async Task<bool> AddAsync(Question question)

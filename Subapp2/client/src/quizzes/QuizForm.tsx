@@ -20,11 +20,11 @@ export default function QuizForm({
     const [error, setError] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [selectedQuestionIds, setSelectedQuestionIds] = useState<number[]>(
-            initialValues?.questionIds ?? [],
-        );
+        initialValues?.questionIds ?? [],
+    );
 
-        const [selectedCategoryIds, setSelectedCategoryIds] =
-            useState<number[] | null>(null);
+    const [selectedCategoryIds, setSelectedCategoryIds] =
+        useState<number[] | null>(null);
 
     const {
         data: questions = [],

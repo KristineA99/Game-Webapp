@@ -47,7 +47,7 @@ public class QuizRepository : IQuizRepository
         catch (Exception e)
         {
             _logger.LogError(e, "[QuizRepository] GetByIdWithQuestionsAsync() failed for QuizId {id}.", id);
-            
+
             // Let the controller return 500; null is reserved for a missing quiz.
             throw;
         }
@@ -156,9 +156,9 @@ public class QuizRepository : IQuizRepository
             if (quiz == null)
             {
                 _logger.LogWarning(
-                "[QuizRepository] Quiz {QuizId} was not found for deletion.", id);
+                    "[QuizRepository] Quiz {QuizId} was not found for deletion.", id);
 
-            return QuizDeleteResult.NotFound;
+                return QuizDeleteResult.NotFound;
             }
 
             _context.Quizzes.Remove(quiz);

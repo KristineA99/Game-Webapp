@@ -34,7 +34,6 @@ public class QuestionAPIController : ControllerBase
         var questions = await _questionRepository.GetFilteredAsync(search, categoryId);
 
         // Database failures return null and produce 500; no matching questions returns an empty list. 
-        // With no questions, the frontend displays "No questions match your search."
         if (questions == null)
         {
 
