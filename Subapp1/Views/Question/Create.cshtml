@@ -5,15 +5,8 @@
     The form posts to the controller action, which binds and validates the ViewModel.
 *@
 
-@* ViewData["Title"] sets the page title shown in the browser tab (used in _Layout.cshtml) *@
-
 @{
     ViewData["Title"] = "Add question";
-}
-
-@* Loads the style for the question pages *@
-@section Styles {
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 }
 
 <h1>Add question</h1>
@@ -26,11 +19,7 @@
     
     @* Inserts the shared form fields from _QuestionForm.cshtml *@
     <partial name="_QuestionForm" model="Model" />
-
-    @* Button that submits the form *@
     <button type="submit" class="btn btn-primary">Save question</button>
-    
-    @* Goes back to the question list without saving *@
     <a asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>
 
