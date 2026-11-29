@@ -15,9 +15,19 @@
     <link rel="stylesheet" href="~/Subapp1.styles.css" asp-append-version="true" />
 </head>
 
-<body class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" &&
-               ViewContext.RouteData.Values["action"]?.ToString() == "Index"
-               ? "home-page" : "")">
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    var isHomePage = controller == "Home" && action == "Index";
+    var isGamePage = controller == "Game";
+
+    var bodyClass = isHomePage ? "home-page forest-page"
+                  : isGamePage ? "forest-page"
+                  : "";
+}
+<body class="@bodyClass">
+    
     <header>
         @* Finds the current controller, so the matching menu link can be highlighted *@
         @{

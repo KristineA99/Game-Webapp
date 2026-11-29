@@ -1,12 +1,6 @@
 /* Style for Progress/Index */
 /* (Statistics, progress table, filter and sort) */
 
-/* Heading */
-h1.progress-title {
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
-    margin-bottom: 2rem;
-}
-
 /* Summary */
 /* Three equally wide columns that ALWAYS stay on one line, whatever the screen size.
    Each column is number on top, label underneath, so the labels can never move away. */

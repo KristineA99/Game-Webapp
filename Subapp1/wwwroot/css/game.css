@@ -1,6 +1,9 @@
 /* Styles for Game/Play and Game/Result */
 /* (Monster, answer buttons, score, victory) */
 
+
+
+
 .game-container {
     text-align: center;
 }
@@ -45,8 +48,10 @@
 }
 
 .question h2 {
+    font-family: Verdana, Tahoma, Geneva, sans-serif;
     font-size: 1.3rem;
     font-weight: normal;
+    line-height: 1.5;
     margin-bottom: 1.5rem;
 }
 
@@ -73,6 +78,12 @@
 
     box-shadow: 4px 4px 0 black;
     cursor: pointer;
+}
+
+/* Answer options use a readable font instead of the pixel font */
+.answer-options button {
+    font-family: Verdana, Tahoma, Geneva, sans-serif;
+    font-size: 1rem;
 }
 
 /* Pixel-button movement when hovering */
@@ -115,10 +126,12 @@
 .quiz-selection-card {
     width: calc(100% - 2rem);
     max-width: 900px;
-    margin: 2rem auto;
+    margin: 0 auto 2rem auto;
     padding: 1.5rem;
-    background-color: #fff;
+    background-color: lavender;
     text-align: left;
+    border-radius: 0;   
+    border: 0;   
 }
 
 .attack-form fieldset {
@@ -165,8 +178,8 @@
 }
 
 .quiz-choice input[type="radio"]:checked+label {
-    background-color: #e3f3e5;
-    border-color: #276b36;
+    background-color: #ffd561;
+    border-color: #000;
 }
 
 .quiz-choice input[type="radio"]:focus-visible+label {
@@ -258,6 +271,11 @@
     line-height: 1.5;
     padding: 0.9rem 1rem;
     text-decoration: none;
+}
+
+/* "Choose a quiz" heading: green like the other headings */
+.quiz-selection-title {
+    color: #90ff86;
 }
 
 /* Mobile layout */

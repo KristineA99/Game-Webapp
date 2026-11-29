@@ -11,12 +11,12 @@ html {
 }
 
 body {
-    background-color: #230e4b;
+    background-color: #210332;
 }
 
-body.home-page {
+body.forest-page {
     background-image:
-        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        linear-gradient(#3f004099, rgba(0, 0, 0, 0.6)),
         url("../images/forest-background.png");
     background-size: 100% 100%;
     background-position: center;
@@ -55,8 +55,14 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-body.home-page h1 {
-    -webkit-text-stroke: 2px #000000;
+/* Shared page title for Game, My Progress and Admin Dashboard */
+main h1.page-title {
+    color: #90ff86;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 1.5rem;
+    text-align: left;
+    margin-top: 4rem;     /* moves the title (and everything below) further down */
+    margin-bottom: 2rem;
 }
 
 /* Small animated GIF at the end of the heading, aligned with the text */
