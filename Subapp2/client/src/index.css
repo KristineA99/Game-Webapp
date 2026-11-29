@@ -24,18 +24,6 @@ body.home-page {
     background-attachment: fixed;
 }
 
-.btn.home-action-button {
-    font-size: 1rem;
-    padding: 0.7rem 1rem;
-    background-color: #90ff86;
-}
-
-.btn.home-action-button:hover {
-    color: #000;
-    background-color: #90ff86;
-    box-shadow: 4px 4px 0 #696969;
-}
-
 /* Page */
 main {
     color:lavender;
@@ -65,7 +53,6 @@ h1 {
     font-size: 1.5rem;
     line-height: 1.6;
     margin-bottom: 1.5rem;
-    
 }
 
 body.home-page h1 {
@@ -129,21 +116,26 @@ body.home-page h1 {
     padding: 0.4rem 0.6rem;
 }
 
-
-
-/* Save-buttons */
 .btn-primary {
     color: #000;
     background-color: #90ff86;
 }
 
-/* Save-buttons hover */
+/* Disabled green button: darker so it looks "not ready yet" */
+.btn-primary:disabled,
+.btn-primary.disabled {
+    color: #000;
+    background-color: #4a9e44;
+    border-color: #000;
+    opacity: 0.7;
+}
+
+
 .btn-primary:hover {
     color: #000;
     background-color: #90ff86;
     box-shadow: 4px 4px 0 #696969;
 }
-
 
 /* Edit-button */
 .btn-outline-primary {
@@ -157,7 +149,6 @@ body.home-page h1 {
     background-color: #4157ff;
     box-shadow: 4px 4px 0 #696969;
 }
-
 
 /* Delete-button */
 .btn-danger,
@@ -187,7 +178,6 @@ body.home-page h1 {
     box-shadow: 4px 4px 0 #696969;
 }
 
-
 /* Table border */
 .table {
     border: 3px solid #000;
@@ -215,7 +205,6 @@ body.home-page h1 {
     color:lavender;
     font-weight: bold;
 }
-
 
 /* Forms - text fields and dropdowns */
 .form-control,
@@ -258,7 +247,6 @@ body.home-page h1 {
     color: #90ff86;
     font-weight: bold;
 }
-
 
 /* Forms - fields that failed validation get a light red background */
 .input-validation-error {
@@ -317,6 +305,18 @@ body.home-page h1 {
     border-left-color: #d6a000;
 }
 
+.btn.home-action-button {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    background-color: #90ff86;
+}
+
+.btn.home-action-button:hover {
+    color: #000;
+    background-color: #90ff86;
+    box-shadow: 4px 4px 0 #696969;
+}
+
 
 /* Style for Navbar */
 
@@ -359,8 +359,13 @@ a.navbar-brand {
 }
 
 a {
+  color: lavender;
+}
+
+a:hover {
   color: #90ff86;
 }
+  
 
 /* Turns off the button movement for users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
