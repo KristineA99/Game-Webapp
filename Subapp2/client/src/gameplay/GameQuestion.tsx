@@ -76,7 +76,7 @@ export default function GameQuestion({
                     ? 'Submitting...'
                     : isLastQuestion
                         ? 'Submit Quiz'
-                        : 'Continue'}
+                        : 'Next'}
             </button>
         </div>
     );

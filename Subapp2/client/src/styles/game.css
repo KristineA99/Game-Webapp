@@ -1,0 +1,279 @@
+/* Styles for Game/Play and Game/Result */
+/* (Monster, answer buttons, score, victory) */
+
+.game-container {
+    text-align: center;
+}
+
+/* Play headline */
+.game-container h1, h2 {
+    font-family: "Press Start 2P", monospace;
+    margin-bottom: 1.5rem;
+}
+
+.game-container h1 {
+    font-size: 2rem;
+}
+
+.game-container h2 {
+    font-size: 1.7rem;
+}
+
+/* Monster */
+.monster {
+    margin-bottom: 2rem;
+}
+
+.monster-image {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+
+}
+
+/* Question area */
+.question {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.question h2 {
+    font-size: 1.3rem;
+    font-weight: normal;
+    margin-bottom: 1.5rem;
+}
+
+/* Answer buttons */
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    width: 100%;
+    max-width: 550px;
+}
+
+.answer-options button,
+.attack-button,
+.continue-button {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.75rem;
+
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 0;
+
+    padding: 0.9rem 1.2rem;
+
+    box-shadow: 4px 4px 0 black;
+    cursor: pointer;
+}
+
+/* Pixel-button movement when hovering */
+.answer-options button:hover,
+.attack-form button:hover,
+.question form button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 black;
+}
+
+/* Button looks pressed when clicked */
+.answer-options button:active,
+.attack-form button:active,
+.question form button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/* Correct / incorrect result */
+.answer-result {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.5rem;
+    margin: 1.5rem 0;
+    padding: 0.75rem 1rem;
+}
+
+.answer-result.correct {
+    color: darkgreen;
+}
+
+.answer-result.incorrect {
+    color: darkred;
+}
+
+/* Attack button */
+.attack-form {
+    margin-top: 1rem;
+}
+
+.quiz-selection-card {
+    width: calc(100% - 2rem);
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background-color: #fff;
+    text-align: left;
+}
+
+.attack-form fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+}
+
+.attack-form legend {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.quiz-start-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.quiz-start-button {
+    background-color: #90ff86;
+}
+
+.quiz-choice {
+    display: flex;
+    justify-content: center;
+}
+
+.quiz-choice input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.quiz-choice label {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.quiz-choice input[type="radio"]:checked+label {
+    background-color: #e3f3e5;
+    border-color: #276b36;
+}
+
+.quiz-choice input[type="radio"]:focus-visible+label {
+    outline: 3px solid #276b36;
+    outline-offset: 3px;
+}
+
+/* Score */
+.score {
+    font-family: "Press Start 2P", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: 2rem;
+}
+
+.score-icon {
+    display: flex;
+    align-items: center;
+    transform: translateY(10px);
+}
+
+.score-image {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.score-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.score-value {
+    font-size: 1rem;
+    color: #d91487;
+    font-weight: bold;
+}
+
+/* Victory message */
+.victory {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 6rem;
+    font-family: "Press Start 2P", monospace;
+}
+
+.victory-trophy {
+    width: 300px;
+    height: auto;
+    image-rendering: pixelated;
+    margin-bottom: 0.25rem;
+
+}
+
+.victory h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.victory p {
+    max-width: 600px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Separate the final score from the victory message. */
+.victory+.score {
+    margin-top: 2rem;
+}
+
+/* Navigation actions below the final score. */
+.game-result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.game-result-actions .btn {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .monster {
+        margin-bottom: 0.5rem;
+    }
+
+    .answer-options {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+    }
+
+    .question {
+        padding: 0 1rem;
+    }
+
+    .question h2 {
+        font-size: 1.3rem;
+    }
+
+    .monster-image {
+        max-width: 200px;
+    }
+}
