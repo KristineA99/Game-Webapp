@@ -32,7 +32,7 @@ export default function NavMenu() {
 
   return (
     <>
-      <Navbar expand="sm" variant="light" className="mb-3">
+      <Navbar expand="sm" variant="dark" className="mb-3">
         <Container fluid>
           <Navbar.Brand as={Link} to="/">MONSTER MUNCH</Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -53,17 +53,17 @@ export default function NavMenu() {
 
               {!isLoading && !accountError && !user && (
                 <>
-                  <Nav.Link as={NavLink} to="/login" className="text-light">Log in</Nav.Link>
-                  <Nav.Link as={NavLink} to="/register" className="text-light">Create account</Nav.Link>
+                  <Nav.Link as={NavLink} to="/login">Log in</Nav.Link>
+                  <Nav.Link as={NavLink} to="/register">Create account</Nav.Link>
                 </>
               )}
 
               {!isLoading && user && (
                 <>
-                  <Navbar.Text className="text-light">Hello {user.nickname}!</Navbar.Text>
+                  <Navbar.Text>Hello {user.nickname}!</Navbar.Text>
                   <Button
                     variant="link"
-                    className="nav-link text-light border-0"
+                    className="nav-link logout-button"
                     onClick={handleLogout}
                     disabled={isLoggingOut}
                   >
