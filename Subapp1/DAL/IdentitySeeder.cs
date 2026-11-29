@@ -17,7 +17,19 @@ public static class IdentitySeeder
         // 1. Create the Admin role if it does not exist
         if (!await roleManager.RoleExistsAsync(AdminRole))
         {
-            await roleManager.CreateAsync(new IdentityRole(AdminRole));
+            var result = await roleManager.CreateAsync(new IdentityRole(AdminRole));
+
+            // Identity can report failure without throwing an exception.
+            if (!result.Succeeded)
+            {
+                logger.LogError(
+                    "[IdentitySeeder] Could not create role {Role}: {Errors}",
+                    AdminRole,
+                    string.Join(", ", result.Errors.Select(e => e.Description)));
+
+                return;
+            }
+
             logger.LogInformation("[IdentitySeeder] Role {Role} created.", AdminRole);
         }
 
@@ -51,7 +63,18 @@ public static class IdentitySeeder
         // 4. Give the user the Admin role
         if (!await userManager.IsInRoleAsync(admin, AdminRole))
         {
-            await userManager.AddToRoleAsync(admin, AdminRole);
+            var result = await userManager.AddToRoleAsync(admin, AdminRole);
+
+            // Only report successful assignment when Identity confirms it.
+            if (!result.Succeeded)
+            {
+                logger.LogError(
+                    "[IdentitySeeder] Could not assign role {Role} to {Email}: {Errors}",
+                    AdminRole,
+                    email,
+                    string.Join(", ", result.Errors.Select(e => e.Description)));
+                return;
+            }
             logger.LogInformation("[IdentitySeeder] {Email} added to role {Role}.", email, AdminRole);
         }
     }

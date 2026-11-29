@@ -61,7 +61,7 @@ public class CategoryAPIController : ControllerBase
         }
         if (category == null)
         {
-            _logger.LogError("[CategoryAPIController] Category not found for the CategoryId {CategoryId:0000}", id);
+            _logger.LogWarning("[CategoryAPIController] Category not found for the CategoryId {CategoryId}", id);
             return NotFound("Category not found for the CategoryId");
         }
 

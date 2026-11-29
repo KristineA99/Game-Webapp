@@ -11,7 +11,7 @@ import * as CategoryService from '../categories/CategoryService';
 const toOptionLetter = (option: number): string => ['A', 'B', 'C', 'D'][option - 1] ?? '?';
 
 export default function QuestionListPage() {
-  const queryClient = useQueryClient(); 
+  const queryClient = useQueryClient();
 
   // Filter values chosen by the user (local UI state).
   const [search, setSearch] = useState('');
@@ -19,16 +19,16 @@ export default function QuestionListPage() {
 
   const filter: QuestionFilter = { search, categoryId: categoryId || undefined };
   const isFiltering = search.trim() !== '' || categoryId !== 0;
-  
+
   // The filter is part of the queryKey, so a new request is sent when it changes.
-  const { data: questions = [], isLoading, error} = useQuery<Question[], Error>({
+  const { data: questions = [], isLoading, error } = useQuery<Question[], Error>({
     queryKey: ['questions', filter],
     queryFn: () => QuestionService.fetchQuestions(filter),
     placeholderData: keepPreviousData, // keep showing the old list while the new one loads
   });
 
   // Categories for the filter dropdown (same cache key as the question form).
-  const { data: categories = [] } = useQuery< Category[], Error>({
+  const { data: categories = [], error: categoryError } = useQuery<Category[], Error>({
     queryKey: ['categories'],
     queryFn: CategoryService.fetchCategories,
   });
@@ -38,7 +38,7 @@ export default function QuestionListPage() {
     setCategoryId(0);
   };
 
-   // useMutation for delete. On success the list is fetched again.
+  // useMutation for delete. On success the list is fetched again.
   const deleteMutation = useMutation({
     mutationFn: QuestionService.deleteQuestion,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['questions'] }),
@@ -70,7 +70,7 @@ export default function QuestionListPage() {
             <Form.Control
               id="questionSearch"
               type="search"
-              placeholder="For example: React"
+              placeholder="For example: encryption"
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
@@ -98,13 +98,17 @@ export default function QuestionListPage() {
         </Row>
       </Form>
 
-      {/* Conditional rendering (&&): only shown when an error exists */}
+      {/* Show category-filter, question-loading and deletion errors independently.*/}
+      {categoryError && (
+        <Alert variant="danger">
+          Unable to load category filters. {categoryError.message}
+        </Alert>
+      )}
       {error && <Alert variant="danger">{error.message}</Alert>}
       {deleteMutation.error && <Alert variant="danger">{deleteMutation.error.message}</Alert>}
 
-      {/* Conditional rendering (ternary): message when the list is empty, otherwise the table */}
+      {/* Show no-results feedback only after loading succeeds; tailor it to active filters. */}
       {!isLoading && !error && questions.length === 0 ? (
-        // No-results feedback: different message when a filter is active
         isFiltering ? (
           <Alert variant="info">
             No questions match your search.{' '}

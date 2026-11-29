@@ -66,7 +66,7 @@ public class QuizAPIController : ControllerBase
         }
         if (quiz == null)
         {
-            _logger.LogError("[QuizAPIController] Quiz not found for the QuizId {QuizId:0000}", id);
+            _logger.LogWarning("[QuizAPIController] Quiz not found for the QuizId {QuizId}", id);
             return NotFound("Quiz not found for the QuizId");
         }
 
