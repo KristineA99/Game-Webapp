@@ -3,7 +3,7 @@ import { apiGet, apiSend } from '../shared/apiClient';
 
 const BASE = '/api/questionapi';
 
-// GET questions. Without a filter all questions are returned,
+// GET questions. Without a filter all questions are returned.
 export function fetchQuestions(filter: QuestionFilter = {}): Promise<Question[]> {
   const params = new URLSearchParams();
   if (filter.search?.trim()) params.set('search', filter.search.trim());

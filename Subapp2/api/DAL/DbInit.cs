@@ -133,8 +133,7 @@ public static class DbInit
             "Practice cryptology concepts and cryptographic algorithms.",
             cryptography);
 
-        // Quiz 3: Three questions from Module 7.
-        // (This quiz intentionally has fewer than five questions to test the minimum-question requirement.)
+        // Quiz 3: A short quiz for testing the gameplay flow.
         var authorization = questions
             .Where(q =>
                 categories[q.CategoryId].StartsWith("Module 7 -"))

@@ -2,9 +2,7 @@
 
 @* 
     Editing an existing question.
-    It is shown by QuestionController.Update(int id) (HttpGet) with the question's current values,
-    and when the form is submitted it is sent to QuestionFormViewModel (HttpPost).
-    If validation fails, the controller shows this page again with error messages.
+    The form posts to the controller action, which binds and validates the ViewModel.
 *@
 
 @* Sets the page title shown in the browser tab *@
@@ -12,7 +10,7 @@
     ViewData["Title"] = "Edit question";
 }
 
-@* Loads the black and white style for the question pages *@
+@* Loads the style for the question pages *@
 @section Styles {
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 }

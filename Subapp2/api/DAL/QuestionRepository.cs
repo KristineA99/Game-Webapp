@@ -77,8 +77,7 @@ public class QuestionRepository : IQuestionRepository
         }
     }
 
-    // READ: get one question by its id.
-    // Used by the Details, Update and Delete pages.
+    // READ: Retrieve a question by its ID.
     public async Task<Question?> GetByIdAsync(int id)
     {
         try

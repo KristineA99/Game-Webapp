@@ -11,7 +11,7 @@ public enum ProgressSortOrder
     [Display(Name = "Lowest score")] LowestScore
 }
 
-// Multi-parameter search. Allows filtering by quiz-name and date, and sorting by newest/oldest or highest/lowest score. 
+// Multi-parameter search. Allows filtering attempts by quiz and date range, with date or score sorting. 
 public class ProgressFilterViewModel : IValidatableObject
 {
     // Show only attempts at one specific quiz.

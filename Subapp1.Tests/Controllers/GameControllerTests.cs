@@ -262,8 +262,8 @@ public class GameControllerTests
             .AddAsync(Arg.Any<GameResult>());
     }
 
-    // Verify that a failed save preserves the completed game
-    // and a successful retry saves the result before showing victory.
+    // Verify that a failed save preserves the completed attempt
+    // and allows a successful retry.
     [Fact]
     public async Task Continue_WhenSaveFails_AllowsSuccessfulRetry()
     {

@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 namespace Subapp2.Models;
 
 // A quiz question with four fixed answer options.
-// Validation attributes are checked server-side through the controller.
 public class Question
 {
     // Primary key: a unique id for each question.
@@ -55,13 +54,4 @@ public class Question
     [Display(Name = "Correct answer")] // the label shown in the form
     public int CorrectOption { get; set; }
 
-    // check the following section (current question DTO does not expose CorrectOptionText). 
-    public string CorrectOptionText => CorrectOption switch
-    {
-        1 => OptionA,
-        2 => OptionB,
-        3 => OptionC,
-        4 => OptionD,
-        _ => string.Empty
-    };
 }

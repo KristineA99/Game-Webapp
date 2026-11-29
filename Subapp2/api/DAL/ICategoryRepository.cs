@@ -3,7 +3,7 @@ using Subapp2.Models;
 namespace Subapp2.DAL;
 
 // Explains why deletion succeeded or failed so the API can respond appropriately.
-    public enum CategoryDeleteResult
+public enum CategoryDeleteResult
 {
     Deleted,
     NotFound,

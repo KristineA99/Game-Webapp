@@ -32,7 +32,7 @@ public class QuizAPIController : ControllerBase
         if (quizzes == null)
         {
             _logger.LogError(
-         "[QuizAPIController] Unable to load quizzes because the repository call failed.");
+            "[QuizAPIController] Unable to load quizzes because the repository call failed.");
 
             return StatusCode(500, "Unable to load quizzes. Please try again.");
         }
