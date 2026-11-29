@@ -45,7 +45,7 @@ public class QuestionRepository : IQuestionRepository
         }
     }
 
-    // READ - Retreive a question by its ID.
+    // READ - Retrieve a question by its ID.
     public async Task<Question?> GetByIdAsync(int id)
     {
         try

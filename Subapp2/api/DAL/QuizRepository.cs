@@ -156,7 +156,7 @@ public class QuizRepository : IQuizRepository
             if (quiz == null)
             {
                 _logger.LogWarning(
-                "[QuizRepository] Quiz {QuizId} was not found for deletion.", id);
+                    "[QuizRepository] Quiz {QuizId} was not found for deletion.", id);
 
                 return QuizDeleteResult.NotFound;
             }

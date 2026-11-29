@@ -147,7 +147,7 @@ public class QuizAPIController : ControllerBase
         existingQuiz.Description = quizDto.Description;
 
         var result = await _quizRepository.UpdateAsync(
-        existingQuiz, quizDto.QuestionIds);
+            existingQuiz, quizDto.QuestionIds);
 
         if (result == QuizSaveResult.Saved)
         {

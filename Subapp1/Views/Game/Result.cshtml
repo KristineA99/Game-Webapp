@@ -48,26 +48,26 @@
 
     <div class="game-result-actions">
         @if (Model.SaveFailed && Model.CanRetrySave)
-            {
-                <form asp-controller="Game" asp-action="Continue" method="post">
-                    <button type="submit" class="btn btn-primary">
-                        Retry Saving
-                    </button>
-                </form>
-            }
-            else
-            {
-                <a asp-controller="Game" asp-action="Play" class="btn btn-primary">
-                    Play Again
-                </a>
+        {
+            <form asp-controller="Game" asp-action="Continue" method="post">
+                <button type="submit" class="btn btn-primary">
+                    Retry Saving
+                </button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Game" asp-action="Play" class="btn btn-primary">
+                Play Again
+            </a>
 
-                @if (!Model.SaveFailed && User.Identity?.IsAuthenticated == true)
-                {
-                    <a asp-controller="Progress" asp-action="Index" class="btn btn-secondary">
-                        View My Progress
-                    </a>
-                }
+            @if (!Model.SaveFailed && User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Progress" asp-action="Index" class="btn btn-secondary">
+                    View My Progress
+                </a>
             }
+        }
     </div>
 
     @* Keep the unsaved-result warning below the action buttons, outside their flex layout.
