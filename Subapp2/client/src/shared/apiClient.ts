@@ -24,9 +24,16 @@ async function readErrorMessage(response: Response): Promise<string> {
   const text = await response.text();
   try {
     // Validation errors arrive as JSON: { errors: { Text: ["..."] } }
-    const problem: { errors?: Record<string, string[]> } = JSON.parse(text);
+    const problem: {
+      errors?: Record<string, string[]>;
+      title?: string;
+      detail?: string;
+    } = JSON.parse(text);
     const messages = Object.values(problem.errors ?? {}).flat();
     if (messages.length > 0) return messages.join(' ');
+    // Use the API's explanation when there are no field validation errors.
+    if (problem.detail) return problem.detail;
+    if (problem.title) return problem.title;
   } catch {
     // Not JSON: the API sent plain text, for example "Question not found".
   }

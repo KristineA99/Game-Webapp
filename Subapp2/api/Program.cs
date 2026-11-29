@@ -96,6 +96,20 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("CorsPolicy");
+
+// Catch unexpected request failures and return a safe JSON error.
+// ASP.NET Core logs the exception through the configured logging providers.
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        await Results.Problem(
+            statusCode: StatusCodes.Status500InternalServerError,
+            title: "An unexpected server error occurred. Please try again.")
+            .ExecuteAsync(context);
+    });
+});
+
 // Serve the images stored in wwwroot to the React frontend
 app.UseStaticFiles();
 
