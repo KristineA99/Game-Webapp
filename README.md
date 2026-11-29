@@ -10,7 +10,7 @@ Each application has its own database, configuration and authentication.
 ## Prerequisites
 
 - .NET 10 SDK
-- Node.js 24 LTS, including npm (npm is needed for Subapp2)
+- Node.js 24 LTS, including npm, for Subapp2
 
 Extract the submitted ZIP file or clone the repository before following the instructions below.
 
