@@ -17,11 +17,13 @@ public class QuestionAPIController : ControllerBase
 {
     private readonly IQuestionRepository _questionRepository;
     private readonly ILogger<QuestionAPIController> _logger;
+    private readonly ICategoryRepository _categoryRepository;
 
-    public QuestionAPIController(IQuestionRepository questionRepository, ILogger<QuestionAPIController> logger)
+    public QuestionAPIController(IQuestionRepository questionRepository, ILogger<QuestionAPIController> logger, ICategoryRepository categoryRepository)
     {
         _questionRepository = questionRepository;
         _logger = logger;
+        _categoryRepository = categoryRepository;
     }
 
     // GET api/questionapi/questionlist
@@ -105,6 +107,14 @@ public class QuestionAPIController : ControllerBase
             return BadRequest("Question cannot be null");
         }
 
+        // Stops creation if the category is missing or its lookup fails.
+        var categoryError = await ValidateCategoryAsync(questionDto.CategoryId);
+        if (categoryError != null)
+        {
+            return categoryError;
+        }
+
+
         // Convert the DTO into a Question entity that can be saved in the database
         var newQuestion = new Question
         {
@@ -155,6 +165,13 @@ public class QuestionAPIController : ControllerBase
             return NotFound("Question not found");
         }
 
+        // Validate the category before changing any properties of the existing question.
+        var categoryError = await ValidateCategoryAsync(questionDto.CategoryId);
+        if (categoryError != null)
+        {
+            return categoryError;
+        }
+
         // Update the question properties
         existingQuestion.Text = questionDto.Text;
         existingQuestion.OptionA = questionDto.OptionA;
@@ -188,5 +205,36 @@ public class QuestionAPIController : ControllerBase
             QuestionDeleteResult.NotFound => NotFound("Question not found."),
             _ => StatusCode(500, "Unable to delete the question. Please try again.")
         };
+    }
+
+    // Verify the selected category exists for Create and Update, distinguishing invalid input from database failures.
+    private async Task<IActionResult?> ValidateCategoryAsync(int categoryId)
+    {
+        try
+        {
+            var category = await _categoryRepository.GetByIdAsync(categoryId);
+
+            if (category == null)
+            {
+                _logger.LogWarning(
+                    "Question submission rejected because category {CategoryId} does not exist.",
+                    categoryId);
+
+                ModelState.AddModelError(
+                    nameof(QuestionDto.CategoryId),
+                    "The selected category no longer exists. Please choose another category.");
+
+                return ValidationProblem(ModelState);
+            }
+
+            return null;
+        }
+        catch (Exception)
+        {
+            // The repository logs the exception; this is a server failure, not invalid input.
+            return StatusCode(
+                500,
+                "Unable to validate the selected category. Please try again.");
+        }
     }
 }
