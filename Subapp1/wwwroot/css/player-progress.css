@@ -42,8 +42,7 @@ h1.progress-title {
 
 /* White box with the filters and the list of attempts */
 .progress-box {
-    border: 3px solid #000;
-    background-color: #fff;
+    background-color: lavender;
     padding: 1.5rem;
     margin-bottom: 24rem;
 }
@@ -62,6 +61,18 @@ h1.progress-title {
     min-width: 11rem;
 }
 
+/* "Clear filters" on its own line under the filter controls */
+.progress-clear-row {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Filter and sort controls: lavender instead of white */
+.progress-toolbar .form-select,
+.progress-toolbar .form-control{
+    background-color: lavender;
+}
 
 /* Date filter */
 .progress-date-field {
@@ -140,6 +151,12 @@ h1.progress-title {
     text-align: right;
     font-weight: 700;
 }
+
+/* Player Progress: all text black */
+.progress-box {
+    color: #000;
+}
+
 
 /* Small screens: stacks filter controls and adjusts spacing */
 @media (max-width: 576px) {

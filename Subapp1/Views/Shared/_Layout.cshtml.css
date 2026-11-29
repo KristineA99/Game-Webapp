@@ -1,19 +1,39 @@
 ﻿/* Style for Navbar */
 
 a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
-  font-family: "Press Start 2P", "Courier New", monospace;
-  font-weight: 300;
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-weight: 300;
 }
 
 .navbar {
-  background-color: lavender;
+    background-color: #230e4b;
 }
 
-a {
-  color: #0077cc;
+/* All text in the navbar is lavender.
+   ::deep also reaches _LoginPartial, which has its own scope */
+.navbar ::deep .navbar-brand,
+.navbar ::deep .nav-link {
+    color: lavender;
 }
 
+/* Current page and hover: underlined to stand out */
+.navbar ::deep .nav-link:hover,
+.navbar ::deep .nav-link:focus,
+.navbar ::deep .nav-link.active {
+    color: lavender;
+    text-decoration: underline;
+}
 
+/* Logout button: looks like a plain link, not a pixel button */
+.navbar ::deep .btn.logout-button,
+.navbar ::deep .btn.logout-button:hover,
+.navbar ::deep .btn.logout-button:active {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    color: lavender;
+}

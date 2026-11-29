@@ -77,8 +77,10 @@
         @* Only shown when a filter is in use *@
         @if (filter.HasActiveFilters)
         {
-            <a asp-controller="Progress" asp-action="Index" asp-route-Sort="@filter.Sort"
-               class="btn btn-outline-secondary progress-clear">Clear filters</a>
+            <div class="progress-clear-row">
+                <a asp-controller="Progress" asp-action="Index" asp-route-Sort="@filter.Sort"
+                class="btn btn-secondary progress-clear">Clear filters</a>
+            </div>
         }
     </form>
 

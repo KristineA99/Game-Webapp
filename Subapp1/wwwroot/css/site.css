@@ -11,31 +11,28 @@ html {
 }
 
 body {
-    background-color: lavender;
+    background-color: #230e4b;
 }
 
 body.home-page {
-    background-image: url("../images/forest-background.png");
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url("../images/forest-background.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-.btn.home-action-button {
-    font-size: 1rem;
-    padding: 0.7rem 1rem;
-}
-
 /* Page */
 main {
-    color: #000;
+    color:lavender;
     font-family: Verdana, Tahoma, Geneva, sans-serif;
     margin-top: 1rem;
 }
 
 body.home-page main {
-    padding-top: 2rem;
+    padding-top: 12rem;
 }
 
 /* Heading and "Add question" button on one line, wrapping on small screens */
@@ -51,15 +48,15 @@ main>.d-flex h1 {
 
 /* Headings */
 h1 {
-    color: #000;
+    color: #90ff86;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     line-height: 1.6;
     margin-bottom: 1.5rem;
 }
 
 body.home-page h1 {
-    -webkit-text-stroke: 1px #90ff86;
+    -webkit-text-stroke: 2px #000000;
 }
 
 /* Small animated GIF at the end of the heading, aligned with the text */
@@ -97,17 +94,16 @@ body.home-page h1 {
 .btn:first-child:active,
 :not(.btn-check)+.btn:active {
     color: #000000;
-    background-color: #fff;
+    background-color: #90ff86;
     border-color: #000;
     transform: translate(3px, 3px);
     box-shadow: none;
 }
 
-/* Keyboard focus - Some users cannot use a mouse, 
-for example due to motor impairments or because they use a screen reader.*/
+/* Keyboard focus */
 .btn:focus-visible {
     color: #000;
-    background-color: #fff;
+    background-color: #90ff86;
     border-color: #000;
     box-shadow: 3px 3px 0 #000;
     outline: 2px dotted #000;
@@ -120,21 +116,26 @@ for example due to motor impairments or because they use a screen reader.*/
     padding: 0.4rem 0.6rem;
 }
 
-
-
-/* Save-buttons */
 .btn-primary {
     color: #000;
     background-color: #90ff86;
 }
 
-/* Save-buttons hover */
+/* Disabled green button: darker so it looks "not ready yet" */
+.btn-primary:disabled,
+.btn-primary.disabled {
+    color: #000;
+    background-color: #4a9e44;
+    border-color: #000;
+    opacity: 0.7;
+}
+
+
 .btn-primary:hover {
     color: #000;
     background-color: #90ff86;
     box-shadow: 4px 4px 0 #696969;
 }
-
 
 /* Edit-button */
 .btn-outline-primary {
@@ -148,7 +149,6 @@ for example due to motor impairments or because they use a screen reader.*/
     background-color: #4157ff;
     box-shadow: 4px 4px 0 #696969;
 }
-
 
 /* Delete-button */
 .btn-danger,
@@ -178,7 +178,6 @@ for example due to motor impairments or because they use a screen reader.*/
     box-shadow: 4px 4px 0 #696969;
 }
 
-
 /* Table border */
 .table {
     border: 3px solid #000;
@@ -203,10 +202,9 @@ for example due to motor impairments or because they use a screen reader.*/
 
 /* Form labels */
 .form-label {
-    color: #000;
+    color:lavender;
     font-weight: bold;
 }
-
 
 /* Forms - text fields and dropdowns */
 .form-control,
@@ -235,6 +233,19 @@ for example due to motor impairments or because they use a screen reader.*/
 .form-check-input:checked {
     background-color: #000;
     border-color: #000;
+}
+
+/* Selected answer: thick green ring around the radio button */
+.form-check-input[type="radio"]:checked {
+    background-color: #000;
+    border: 4px solid #90ff86;
+    box-shadow: 0 0 0 3px #90ff86;
+}
+
+/* Selected answer: the text next to it also turns green and bold */
+.form-check-input:checked + .form-check-label {
+    color: #90ff86;
+    font-weight: bold;
 }
 
 /* Forms - fields that failed validation get a light red background */
@@ -293,6 +304,27 @@ for example due to motor impairments or because they use a screen reader.*/
 .table-status-unplayable {
     border-left-color: #d6a000;
 }
+
+.btn.home-action-button {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    background-color: #90ff86;
+}
+
+.btn.home-action-button:hover {
+    color: #000;
+    background-color: #90ff86;
+    box-shadow: 4px 4px 0 #696969;
+}
+
+a {
+  color: lavender;
+}
+
+a:hover {
+  color: #90ff86;
+}
+  
 
 /* Turns off the button movement for users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
