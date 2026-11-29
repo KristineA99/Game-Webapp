@@ -14,10 +14,18 @@
     @* If a question has been passed to this view, display it *@
     @if (Model.Question != null)
     {
+        var monsters = new[] { "monster2.gif", "monster3.gif" };
+
+        // On the "Correct!" screen the score has already gone up, so subtract 1
+        // to keep showing the monster that was just defeated. The next monster
+        // appears when the player clicks Continue.
+        int defeatedMonsters = Model.IsCorrect == true ? Model.Score - 1 : Model.Score;
+        var monsterImage = monsters[defeatedMonsters % monsters.Length];
+
         <h1>Battle!</h1>
 
         <div class="monster">
-            <img src="~/images/monster2.gif" alt="Monster" class="monster-image" />
+            <img src="~/images/@monsterImage" alt="Monster" class="monster-image" />
         </div>
 
         <div class="question">
