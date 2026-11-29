@@ -93,8 +93,8 @@ body.home-page h1 {
 /* Pressed: the button moves into its shadow. */
 .btn:first-child:active,
 :not(.btn-check)+.btn:active {
-    color: #000000;
-    background-color: #90ff86;
+    color: #000;
+    background-color: #fff;
     border-color: #000;
     transform: translate(3px, 3px);
     box-shadow: none;
@@ -103,7 +103,7 @@ body.home-page h1 {
 /* Keyboard focus */
 .btn:focus-visible {
     color: #000;
-    background-color: #90ff86;
+    background-color: #fff;
     border-color: #000;
     box-shadow: 3px 3px 0 #000;
     outline: 2px dotted #000;
@@ -120,16 +120,6 @@ body.home-page h1 {
     color: #000;
     background-color: #90ff86;
 }
-
-/* Disabled green button: darker so it looks "not ready yet" */
-.btn-primary:disabled,
-.btn-primary.disabled {
-    color: #000;
-    background-color: #4a9e44;
-    border-color: #000;
-    opacity: 0.7;
-}
-
 
 .btn-primary:hover {
     color: #000;
@@ -235,14 +225,7 @@ body.home-page h1 {
     border-color: #000;
 }
 
-/* Selected answer: thick green ring around the radio button */
-.form-check-input[type="radio"]:checked {
-    background-color: #000;
-    border: 4px solid #90ff86;
-    box-shadow: 0 0 0 3px #90ff86;
-}
-
-/* Selected answer: the text next to it also turns green and bold */
+/* Checked checkbox: the label next to it turns green and bold */
 .form-check-input:checked + .form-check-label {
     color: #90ff86;
     font-weight: bold;
@@ -325,6 +308,41 @@ a:hover {
   color: #90ff86;
 }
   
+/* Pressed buttons: each colour gets a darker shade of itself */
+
+/* Green buttons (Save, Play Game, Next)*/
+.btn.btn-primary:active,
+.btn.home-action-button:active {
+    color: #000;
+    background-color: #4a9e44;
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
+
+/* Blue (Edit) */
+.btn.btn-outline-primary:active {
+    color: #fff;
+    background-color: #0d33a8;
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
+
+/* Red (Delete) */
+.btn.btn-danger:active,
+.btn.btn-outline-danger:active {
+    color: #fff;
+    background-color: #c41a1a;
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
+
+/* Yellow (Cancel, Clear filters) */
+.btn.btn-secondary:active {
+    color: #000;
+    background-color: #d9a92e;
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
 
 /* Turns off the button movement for users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {

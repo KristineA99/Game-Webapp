@@ -15,9 +15,11 @@
 
 @* Styles *@
 @section Styles {
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/player-progress.css" asp-append-version="true" />
 }
+
+@* Page header *@
+<h1 class="progress-title">Player Progress</h1>
 
 @* Summary (total points, quizzes played, perfect scores) *@
 <section class="progress-summary" aria-label="Summary">
@@ -36,9 +38,6 @@
         <div class="progress-stat-label"> Perfect scores</div>
     </div>
 </section>
-
-@* Page header *@
-<h1 class="progress-title">Player Progress</h1>
 
 @* White box: filters at the top, results underneath *@
 <div class="progress-box">

@@ -6,7 +6,8 @@
 }
 
 /* Play headline */
-.game-container h1, h2 {
+.game-container h1, 
+.game-container h2 {
     font-family: "Press Start 2P", monospace;
     margin-bottom: 1.5rem;
 }
@@ -99,11 +100,11 @@
 }
 
 .answer-result.correct {
-    color: darkgreen;
+    color: #90ff86;
 }
 
 .answer-result.incorrect {
-    color: darkred;
+    color: #ff2626;
 }
 
 /* Attack button */
@@ -141,6 +142,11 @@
 
 .quiz-start-button {
     background-color: #90ff86;
+}
+
+/* Start Game pressed: darker green, same as the other green buttons */
+.attack-form .quiz-start-button:active {
+    background-color: #4a9e44;
 }
 
 .quiz-choice {
